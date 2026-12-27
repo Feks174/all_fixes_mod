@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.Map;
 
 public class AllFixDisplayBoardScreen extends Screen {
-    private static final int[] FONT_SIZES = {6, 8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 64, 72};
+    private static final int[] FONT_SIZES = {6, 8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 64};
     private static final int PANEL_WIDTH = 250;
     private static final int PANEL_HEIGHT = 290;
     private static final int CHUNK_RADIUS = 8;

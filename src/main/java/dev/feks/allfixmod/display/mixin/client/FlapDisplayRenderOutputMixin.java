@@ -136,8 +136,8 @@ public abstract class FlapDisplayRenderOutputMixin {
             blue = (color & 255) / 255.0f;
         }
 
-        float standardWidth = (sectionAccess.allfix$wideFlaps() ? FlapDisplaySection.WIDE_MONOSPACE
-                : FlapDisplaySection.MONOSPACE) * allfix$fontScale;
+        float standardWidth = sectionAccess.allfix$wideFlaps() ? FlapDisplaySection.WIDE_MONOSPACE
+                : FlapDisplaySection.MONOSPACE;
         if (section.renderCharsIndividually()) {
             x += (standardWidth - glyphWidth) / 2.0f;
         }

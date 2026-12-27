@@ -70,7 +70,7 @@ public abstract class FlapDisplayBlockEntityMixin implements AllFixFlapDisplayAc
         if (line < 0) {
             return;
         }
-        int value = Math.max(6, Math.min(72, fontSize));
+        int value = Math.max(6, Math.min(64, fontSize));
         if (value == 12) {
             allfix$fontSizes().remove(line);
         } else {
@@ -101,7 +101,7 @@ public abstract class FlapDisplayBlockEntityMixin implements AllFixFlapDisplayAc
                 allfix$rgb().put(line, tag.getInt("AllFixRGB" + line) & 0xFFFFFF);
             }
             if (tag.contains("AllFixFontSize" + line)) {
-                allfix$fontSizes().put(line, Math.max(6, Math.min(72, tag.getInt("AllFixFontSize" + line))));
+                allfix$fontSizes().put(line, Math.max(6, Math.min(64, tag.getInt("AllFixFontSize" + line))));
             }
         }
     }

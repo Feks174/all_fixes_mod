@@ -76,8 +76,8 @@ public final class AllFixRenderContext {
 
         float scale = fontScale(line);
         float available = Math.max(1.0f, section.getSize());
-        float textWidth = textWidth(section, text) * scale;
-        boolean overflow = textWidth > available;
+        float textWidth = textWidth(section, text.trim(), scale);
+        boolean overflow = textWidth > available + 0.01f;
         OVERFLOW.set(overflow);
         if (overflow) {
             OVERFLOW_POSITIONS.put(blockEntity.getBlockPos(), System.currentTimeMillis());
@@ -96,12 +96,17 @@ public final class AllFixRenderContext {
         return !OVERFLOW_POSITIONS.isEmpty();
     }
 
-    private static float textWidth(FlapDisplaySection section, String text) {
+    private static float textWidth(FlapDisplaySection section, String text, float scale) {
         if (section.renderCharsIndividually() && section instanceof AllFixFlapDisplaySectionAccess access) {
-            float width = access.allfix$wideFlaps() ? FlapDisplaySection.WIDE_MONOSPACE
+            float cellWidth = access.allfix$wideFlaps() ? FlapDisplaySection.WIDE_MONOSPACE
                     : FlapDisplaySection.MONOSPACE;
-            return width * text.length();
+            float width = 0;
+            for (int i = 0; i < text.length(); i++) {
+                float glyphWidth = Minecraft.getInstance().font.width(String.valueOf(text.charAt(i))) * scale;
+                width += Math.max(cellWidth, glyphWidth);
+            }
+            return width;
         }
-        return Minecraft.getInstance().font.width(text);
+        return Minecraft.getInstance().font.width(text) * scale;
     }
 }
