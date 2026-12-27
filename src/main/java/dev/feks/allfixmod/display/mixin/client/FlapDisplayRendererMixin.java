@@ -33,7 +33,6 @@ public abstract class FlapDisplayRendererMixin {
             require = 0)
     private boolean allfix$iterateFormatted(String text, Style style, FormattedCharSink sink) {
         String fittedText = AllFixRenderContext.fitText(text);
-        Style renderStyle = AllFixRenderContext.isOverflow() ? style.withColor(0xFF0000) : style;
-        return StringDecomposer.iterateFormatted(fittedText, renderStyle, sink);
+        return StringDecomposer.iterateFormatted(fittedText, style, sink);
     }
 }

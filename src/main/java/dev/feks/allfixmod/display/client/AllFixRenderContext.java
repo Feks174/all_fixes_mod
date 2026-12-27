@@ -5,14 +5,19 @@ import com.simibubi.create.content.trains.display.FlapDisplaySection;
 import dev.feks.allfixmod.display.AllFixFlapDisplayAccess;
 import dev.feks.allfixmod.display.AllFixFlapDisplaySectionAccess;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class AllFixRenderContext {
-    private static final String OVERFLOW_TEXT = "слишком крупно!";
+    public static final String OVERFLOW_TEXT = "слишком крупно!";
+    private static final long WARNING_LIFETIME_MS = 1000;
+    private static final Map<BlockPos, Long> OVERFLOW_POSITIONS = new ConcurrentHashMap<>();
     private static final ThreadLocal<FlapDisplayBlockEntity> CURRENT = new ThreadLocal<>();
     private static final ThreadLocal<Integer> LINE = new ThreadLocal<>();
     private static final ThreadLocal<FlapDisplaySection> SECTION = new ThreadLocal<>();
     private static final ThreadLocal<Boolean> OVERFLOW = new ThreadLocal<>();
-    private static final ThreadLocal<Float> SCALE_OVERRIDE = new ThreadLocal<>();
 
     private AllFixRenderContext() {
     }
@@ -22,20 +27,18 @@ public final class AllFixRenderContext {
         LINE.remove();
         SECTION.remove();
         OVERFLOW.remove();
-        SCALE_OVERRIDE.remove();
+        OVERFLOW_POSITIONS.remove(blockEntity.getBlockPos());
     }
 
     public static void setLine(int line) {
         LINE.set(line);
         SECTION.remove();
         OVERFLOW.remove();
-        SCALE_OVERRIDE.remove();
     }
 
     public static void setSection(FlapDisplaySection section) {
         SECTION.set(section);
         OVERFLOW.remove();
-        SCALE_OVERRIDE.remove();
     }
 
     public static void clear() {
@@ -43,7 +46,6 @@ public final class AllFixRenderContext {
         LINE.remove();
         SECTION.remove();
         OVERFLOW.remove();
-        SCALE_OVERRIDE.remove();
     }
 
     public static float fontScale(int line) {
@@ -55,8 +57,7 @@ public final class AllFixRenderContext {
     }
 
     public static float currentScale(int line) {
-        Float scale = SCALE_OVERRIDE.get();
-        return scale == null ? fontScale(line) : scale;
+        return fontScale(line);
     }
 
     public static boolean customColor(int line) {
@@ -70,7 +71,6 @@ public final class AllFixRenderContext {
         Integer line = LINE.get();
         if (blockEntity == null || section == null || line == null) {
             OVERFLOW.set(false);
-            SCALE_OVERRIDE.remove();
             return text;
         }
 
@@ -79,19 +79,21 @@ public final class AllFixRenderContext {
         float textWidth = textWidth(section, text) * scale;
         boolean overflow = textWidth > available;
         OVERFLOW.set(overflow);
-        if (!overflow) {
-            SCALE_OVERRIDE.remove();
-            return text;
+        if (overflow) {
+            OVERFLOW_POSITIONS.put(blockEntity.getBlockPos(), System.currentTimeMillis());
+            return "";
         }
-
-        float warningWidth = Math.max(1.0f, textWidth(section, OVERFLOW_TEXT));
-        float warningScale = Math.min(scale, available / warningWidth);
-        SCALE_OVERRIDE.set(Math.max(0.01f, warningScale));
-        return OVERFLOW_TEXT;
+        return text;
     }
 
     public static boolean isOverflow() {
         return Boolean.TRUE.equals(OVERFLOW.get());
+    }
+
+    public static boolean hasOverflowWarning() {
+        long now = System.currentTimeMillis();
+        OVERFLOW_POSITIONS.entrySet().removeIf(entry -> now - entry.getValue() > WARNING_LIFETIME_MS);
+        return !OVERFLOW_POSITIONS.isEmpty();
     }
 
     private static float textWidth(FlapDisplaySection section, String text) {

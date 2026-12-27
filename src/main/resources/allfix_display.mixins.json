@@ -13,7 +13,8 @@
     "client.AbstractSimiScreenMixin",
     "client.DisplayLinkScreenMixin",
     "client.FlapDisplayRendererMixin",
-    "client.FlapDisplayRenderOutputMixin"
+    "client.FlapDisplayRenderOutputMixin",
+    "client.GuiMixin"
   ],
   "injectors": {
     "defaultRequire": 0
