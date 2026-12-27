@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.feks.allfixmod.chunk.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SmartBlockEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

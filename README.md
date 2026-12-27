@@ -1,5 +1,12 @@
 # All Fix Mod
 
+## Version 1.0.13
+
+- Added persistent, fully ticking chunk loading for Create blocks that use wireless frequency, signal, or information networks: redstone links, linked-controller lecterns, packager links, packagers/repackagers, stock tickers, redstone requesters, factory panels, display links, and track observers.
+- Display Link source/target chunks and directly connected redstone, inventory, and packager chunks are retained as well. Lazy-tick refreshes follow rotation or endpoint changes.
+- NeoForge tickets are shared per dimension and chunk. Multiple wireless blocks or endpoints in one chunk create only one ticket instead of repeated chunk-load requests.
+- The ticket is released after the last wireless block using it is removed. Normal chunk unloading and server shutdown preserve the persistent ticket for the next world load.
+
 ## Version 1.0.12
 
 - Restored Create's uniform glyph geometry so digits keep their original proportions at every font size.
@@ -42,7 +49,7 @@ Open the Display Link screen with a display board as the target and use the **RG
 
 ## Artifact
 
-- `all-fix-mod-1.0.12.zip` contains `all-fix-mod-1.0.12.jar`.
+- `all-fix-mod-1.0.13.zip` contains `all-fix-mod-1.0.13.jar`.
 - Sources and overridden resources are in `src/main`.
 
 Target: Minecraft 1.21.1, NeoForge 21.1.265 and later, Create 6.0.10-265 and compatible 6.0.x releases. New mixin injectors use `require = 0` so an incompatible target disables only the new feature instead of crashing the game.
@@ -52,7 +59,7 @@ Target: Minecraft 1.21.1, NeoForge 21.1.265 and later, Create 6.0.10-265 and com
 - Compiled with JDK 21 against Create 6.0.10-265 and NeoForge 21.1.265.
 - Mixin annotation processing completed without warnings.
 - ZIP/JAR integrity, embedded-JAR hash, JSON and TOML parsing passed.
-- Original JAR entries were preserved except for the intended metadata and language overrides.
+- Original JAR entries were preserved except for the intended metadata, mixin, and language overrides.
 - Static scan found no process execution, reflection, filesystem, environment, raw-network, or secret APIs in the added sources; networking is limited to the validated display payload.
 
 An in-game client launch was not available in the build sandbox.
