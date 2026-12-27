@@ -1,10 +1,18 @@
 {
   "message.allfixmod.composite_armor": "Хорошо защищает от фугасов",
   "allfix.display.open": "RGB / Font",
-  "allfix.display.title": "Механическое табло: цвет и шрифт",
+  "allfix.display.title": "Механическое табло",
   "allfix.display.line": "Строка %s/%s",
+  "allfix.display.text": "Текст строки",
+  "allfix.display.text_hint": "Пустое поле — использовать данные источника",
   "allfix.display.font_size": "Размер шрифта: %s",
   "allfix.display.rgb": "RGB #%s",
+  "allfix.display.sources": "Связанные источники (%s)",
+  "allfix.display.sources_title": "Источники табло",
+  "allfix.display.source_entry": "%s. %s",
+  "allfix.display.no_sources": "Нет связанных Display Link",
+  "allfix.display.page": "Страница %s/%s",
+  "allfix.display.back": "Назад",
   "allfix.display.save": "Сохранить",
   "allfix.display.cancel": "Отмена"
 }

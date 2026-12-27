@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "FlapDisplayBlockEntityMixin",
+    "FlapDisplayBlockMixin",
     "FlapDisplaySectionMixin",
     "DisplayLinkConfigurationPacketMixin"
   ],
@@ -12,6 +13,7 @@
     "client.ScreenMixin",
     "client.AbstractSimiScreenMixin",
     "client.DisplayLinkScreenMixin",
+    "client.FlapDisplayBlockClientMixin",
     "client.FlapDisplayRendererMixin",
     "client.FlapDisplayRenderOutputMixin",
     "client.GuiMixin"

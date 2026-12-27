@@ -1,5 +1,16 @@
 # All Fix Mod
 
+## Version 1.0.9
+
+Added board-level editing for Create mechanical display boards:
+
+- Right-click a display board with the Create wrench to open its editor.
+- Edit the current line's text, RGB color, and font size; an empty edited field releases the manual text override so the linked source can supply text again.
+- The **Linked sources** button lists all loaded `DisplayLink` blocks targeting the board, including remotely placed links, and opens each source's Create configuration screen.
+- Existing transmitter-screen **RGB / Font** access remains available.
+- Per-line RGB colors, font sizes, NBT synchronization, and the bright-red **«слишком крупно!»** hotbar warning for oversized text are preserved.
+- Board edits are validated and synchronized by the server.
+
 ## Version 1.0.8
 
 Added per-line customization for Create mechanical display boards:
@@ -14,7 +25,7 @@ Open the Display Link screen with a display board as the target and use the **RG
 
 ## Artifact
 
-- `all-fix-mod-1.0.8.zip` contains `all-fix-mod-1.0.8.jar`.
+- `all-fix-mod-1.0.9.zip` contains `all-fix-mod-1.0.9.jar`.
 - Sources and overridden resources are in `src/main`.
 
 Target: Minecraft 1.21.1, NeoForge 21.1.265 and later, Create 6.0.10-265 and compatible 6.0.x releases. New mixin injectors use `require = 0` so an incompatible target disables only the new feature instead of crashing the game.
@@ -25,6 +36,6 @@ Target: Minecraft 1.21.1, NeoForge 21.1.265 and later, Create 6.0.10-265 and com
 - Mixin annotation processing completed without warnings.
 - ZIP/JAR integrity, embedded-JAR hash, JSON and TOML parsing passed.
 - Original JAR entries were preserved except for the intended metadata and language overrides.
-- Static scan found no process execution, reflection, filesystem, environment, secret, or new network APIs in the added sources.
+- Static scan found no process execution, reflection, filesystem, environment, raw-network, or secret APIs in the added sources; networking is limited to the validated display payload.
 
 An in-game client launch was not available in the build sandbox.

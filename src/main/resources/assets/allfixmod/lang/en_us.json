@@ -1,10 +1,18 @@
 {
   "message.allfixmod.composite_armor": "Well protected against HE shells",
   "allfix.display.open": "RGB / Font",
-  "allfix.display.title": "Display board: color and font",
+  "allfix.display.title": "Display board",
   "allfix.display.line": "Line %s/%s",
+  "allfix.display.text": "Line text",
+  "allfix.display.text_hint": "Empty field — use source data",
   "allfix.display.font_size": "Font size: %s",
   "allfix.display.rgb": "RGB #%s",
+  "allfix.display.sources": "Linked sources (%s)",
+  "allfix.display.sources_title": "Board sources",
+  "allfix.display.source_entry": "%s. %s",
+  "allfix.display.no_sources": "No linked Display Links",
+  "allfix.display.page": "Page %s/%s",
+  "allfix.display.back": "Back",
   "allfix.display.save": "Save",
   "allfix.display.cancel": "Cancel"
 }
