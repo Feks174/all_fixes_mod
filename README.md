@@ -1,5 +1,11 @@
 # All Fix Mod
 
+## Version 1.0.14
+
+- Added a configurable Create redstone-link range with a default of **500 blocks**.
+- The setting is stored in `config/allfixmod-server.toml` as `wireless.redstoneLinkRange`; Create's own `linkRange` setting is not changed.
+- Chunk loading still covers only wireless blocks and their directly connected endpoints, not a 500-block radius around every block.
+
 ## Version 1.0.13
 
 - Added persistent, fully ticking chunk loading for Create blocks that use wireless frequency, signal, or information networks: redstone links, linked-controller lecterns, packager links, packagers/repackagers, stock tickers, redstone requesters, factory panels, display links, and track observers.
@@ -49,7 +55,7 @@ Open the Display Link screen with a display board as the target and use the **RG
 
 ## Artifact
 
-- `all-fix-mod-1.0.13.zip` contains `all-fix-mod-1.0.13.jar`.
+- `all-fix-mod-1.0.14.zip` contains `all-fix-mod-1.0.14.jar`.
 - Sources and overridden resources are in `src/main`.
 
 Target: Minecraft 1.21.1, NeoForge 21.1.265 and later, Create 6.0.10-265 and compatible 6.0.x releases. New mixin injectors use `require = 0` so an incompatible target disables only the new feature instead of crashing the game.
@@ -59,7 +65,8 @@ Target: Minecraft 1.21.1, NeoForge 21.1.265 and later, Create 6.0.10-265 and com
 - Compiled with JDK 21 against Create 6.0.10-265 and NeoForge 21.1.265.
 - Mixin annotation processing completed without warnings.
 - ZIP/JAR integrity, embedded-JAR hash, JSON and TOML parsing passed.
-- Original JAR entries were preserved except for the intended metadata, mixin, and language overrides.
+- Range checks passed: 320 blocks accepted and 600 blocks rejected with the default 500-block setting.
+- Original JAR entries were preserved except for the intended `AllFixMod` class, metadata, and chunk mixin changes; the two range classes were added.
 - Static scan found no process execution, reflection, filesystem, environment, raw-network, or secret APIs in the added sources; networking is limited to the validated display payload.
 
 An in-game client launch was not available in the build sandbox.

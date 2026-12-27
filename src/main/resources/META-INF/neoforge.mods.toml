@@ -68,10 +68,10 @@ description="Compatibility fixes: Bits 'n' Tracks physics registry crash guard, 
 
 [[mods]]
 modId="allfixmod"
-version="1.0.13"
+version="1.0.14"
 displayName="All Fix Mod"
 authors="Feks174"
-description="Makes projectiles in their physicalized state deal the same damage as shells fired from a cannon: fuzed shell blocks on Sable physics objects (loaded cannons of tanks/ships, shells on a contraption) no longer detonate against heavy or composite armor that a cannon-fired shell cannot penetrate. Penetration rules against armor for flying shells are handled by cbccontraptiondamage. Adds per-line RGB colors, font sizes, text editing and linked-source access to Create display boards, with an overflow warning near the player's hotbar. Keeps chunks with Create wireless signal and information blocks loaded using shared per-chunk tickets."
+description="Makes projectiles in their physicalized state deal the same damage as shells fired from a cannon: fuzed shell blocks on Sable physics objects (loaded cannons of tanks/ships, shells on a contraption) no longer detonate against heavy or composite armor that a cannon-fired shell cannot penetrate. Penetration rules against armor for flying shells are handled by cbccontraptiondamage. Adds per-line RGB colors, font sizes, text editing and linked-source access to Create display boards, with an overflow warning near the player's hotbar. Keeps chunks with Create wireless signal and information blocks loaded using shared per-chunk tickets. Adds a configurable Create redstone-link range of 500 blocks by default."
 
 [[mixins]]
     config="bits_n_tracks.mixins.json"

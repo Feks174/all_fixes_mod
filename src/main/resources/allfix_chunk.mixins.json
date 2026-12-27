@@ -4,7 +4,8 @@
   "package": "dev.feks.allfixmod.chunk.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "SmartBlockEntityMixin"
+    "SmartBlockEntityMixin",
+    "RedstoneLinkNetworkHandlerMixin"
   ],
   "injectors": {
     "defaultRequire": 0
