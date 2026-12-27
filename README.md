@@ -1,5 +1,10 @@
 # All Fix Mod
 
+## Version 1.0.12
+
+- Restored Create's uniform glyph geometry so digits keep their original proportions at every font size.
+- Overflow measurement still excludes Create's padding and the per-line NBT synchronization fixes are preserved.
+
 ## Version 1.0.11
 
 - Fixed enlarged glyphs overlapping adjacent characters by advancing each flap by the scaled glyph width when needed.
@@ -37,7 +42,7 @@ Open the Display Link screen with a display board as the target and use the **RG
 
 ## Artifact
 
-- `all-fix-mod-1.0.11.zip` contains `all-fix-mod-1.0.11.jar`.
+- `all-fix-mod-1.0.12.zip` contains `all-fix-mod-1.0.12.jar`.
 - Sources and overridden resources are in `src/main`.
 
 Target: Minecraft 1.21.1, NeoForge 21.1.265 and later, Create 6.0.10-265 and compatible 6.0.x releases. New mixin injectors use `require = 0` so an incompatible target disables only the new feature instead of crashing the game.

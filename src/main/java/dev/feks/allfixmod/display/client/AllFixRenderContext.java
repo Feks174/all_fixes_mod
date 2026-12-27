@@ -100,12 +100,7 @@ public final class AllFixRenderContext {
         if (section.renderCharsIndividually() && section instanceof AllFixFlapDisplaySectionAccess access) {
             float cellWidth = access.allfix$wideFlaps() ? FlapDisplaySection.WIDE_MONOSPACE
                     : FlapDisplaySection.MONOSPACE;
-            float width = 0;
-            for (int i = 0; i < text.length(); i++) {
-                float glyphWidth = Minecraft.getInstance().font.width(String.valueOf(text.charAt(i))) * scale;
-                width += Math.max(cellWidth, glyphWidth);
-            }
-            return width;
+            return cellWidth * text.length() * scale;
         }
         return Minecraft.getInstance().font.width(text) * scale;
     }
