@@ -16,6 +16,7 @@ public final class AllFixMod {
     public AllFixMod(IEventBus modEventBus) {
         modEventBus.addListener(this::registerPayloads);
         modEventBus.addListener(this::registerChunkLoader);
+        NeoForge.EVENT_BUS.addListener(AllFixChunkLoader::onChunkUnload);
         NeoForge.EVENT_BUS.addListener(AllFixChunkLoader::onLevelUnload);
         NeoForge.EVENT_BUS.addListener(AllFixChunkLoader::onServerStarting);
         NeoForge.EVENT_BUS.addListener(AllFixChunkLoader::onServerStopping);

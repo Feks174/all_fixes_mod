@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.common.world.chunk.TicketController;
+import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -89,6 +90,12 @@ public final class AllFixChunkLoader {
         }
     }
 
+    public static void onChunkUnload(ChunkEvent.Unload event) {
+        if (event.getLevel() instanceof ServerLevel level) {
+            forgetChunk(level, event.getChunk().getPos());
+        }
+    }
+
     public static void onLevelUnload(LevelEvent.Unload event) {
         if (event.getLevel() instanceof ServerLevel level) {
             forgetLevel(level);
@@ -125,6 +132,29 @@ public final class AllFixChunkLoader {
             }
         }
         CONTROLLER.forceChunk(entry.level, entry.owner, entry.chunkPos.x, entry.chunkPos.z, false, true);
+    }
+
+    private static synchronized void forgetChunk(ServerLevel level, ChunkPos chunkPos) {
+        Map<Long, ChunkEntry> chunks = LEVELS.get(level);
+        if (chunks == null) {
+            return;
+        }
+        ChunkEntry entry = chunks.remove(chunkPos.toLong());
+        if (entry == null) {
+            return;
+        }
+        if (chunks.isEmpty()) {
+            LEVELS.remove(level);
+        }
+        for (BlockEntity blockEntity : entry.blocks) {
+            Set<ChunkEntry> entries = BLOCK_ENTITIES.get(blockEntity);
+            if (entries != null) {
+                entries.remove(entry);
+                if (entries.isEmpty()) {
+                    BLOCK_ENTITIES.remove(blockEntity);
+                }
+            }
+        }
     }
 
     private static synchronized void forgetLevel(ServerLevel level) {
