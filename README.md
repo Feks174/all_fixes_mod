@@ -1,5 +1,11 @@
 # All Fix Mod
 
+## Version 1.0.11
+
+- Fixed enlarged glyphs overlapping adjacent characters by advancing each flap by the scaled glyph width when needed.
+- Fixed color and font-size synchronization for the second and subsequent display lines, including per-line `Display<n>` NBT data.
+- Line validation no longer depends on a temporarily stale multiblock `ySize`.
+
 ## Version 1.0.10
 
 - Fixed font enlargement above 12: Create's padding is no longer counted as visible text when checking overflow.
@@ -31,7 +37,7 @@ Open the Display Link screen with a display board as the target and use the **RG
 
 ## Artifact
 
-- `all-fix-mod-1.0.10.zip` contains `all-fix-mod-1.0.10.jar`.
+- `all-fix-mod-1.0.11.zip` contains `all-fix-mod-1.0.11.jar`.
 - Sources and overridden resources are in `src/main`.
 
 Target: Minecraft 1.21.1, NeoForge 21.1.265 and later, Create 6.0.10-265 and compatible 6.0.x releases. New mixin injectors use `require = 0` so an incompatible target disables only the new feature instead of crashing the game.

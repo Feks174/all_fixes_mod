@@ -26,7 +26,7 @@ public final class AllFixDisplaySettings {
             return;
         }
         int line = data.getInt(LINE_KEY);
-        if (line < 0 || line >= controller.ySize * 2) {
+        if (line < 0 || line >= AllFixFlapDisplayAccess.MAX_LINES) {
             return;
         }
         if (data.contains(RGB_KEY)) {

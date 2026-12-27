@@ -5,7 +5,6 @@ import com.simibubi.create.content.trains.display.FlapDisplayBlockEntity;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -17,9 +16,6 @@ import java.util.Map;
 
 @Mixin(value = FlapDisplayBlockEntity.class, remap = false)
 public abstract class FlapDisplayBlockEntityMixin implements AllFixFlapDisplayAccess {
-    @Shadow
-    public int ySize;
-
     @Unique
     private Map<Integer, Integer> allfix$rgb;
     @Unique
@@ -53,7 +49,7 @@ public abstract class FlapDisplayBlockEntityMixin implements AllFixFlapDisplayAc
 
     @Override
     public void allfix$setRgb(int line, int rgb) {
-        if (line < 0) {
+        if (line < 0 || line >= MAX_LINES) {
             return;
         }
         int value = rgb < 0 ? -1 : rgb & 0xFFFFFF;
@@ -67,7 +63,7 @@ public abstract class FlapDisplayBlockEntityMixin implements AllFixFlapDisplayAc
 
     @Override
     public void allfix$setFontSize(int line, int fontSize) {
-        if (line < 0) {
+        if (line < 0 || line >= MAX_LINES) {
             return;
         }
         int value = Math.max(6, Math.min(64, fontSize));
@@ -87,8 +83,21 @@ public abstract class FlapDisplayBlockEntityMixin implements AllFixFlapDisplayAc
     @Inject(method = "write", at = @At("TAIL"), require = 0)
     private void allfix$write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket,
                               CallbackInfo ci) {
-        allfix$rgb().forEach((line, color) -> tag.putInt("AllFixRGB" + line, color));
-        allfix$fontSizes().forEach((line, size) -> tag.putInt("AllFixFontSize" + line, size));
+        allfix$rgb().forEach((line, color) -> {
+            tag.putInt("AllFixRGB" + line, color);
+            allfix$writeLineSetting(tag, line, "AllFixRGB", color);
+        });
+        allfix$fontSizes().forEach((line, size) -> {
+            tag.putInt("AllFixFontSize" + line, size);
+            allfix$writeLineSetting(tag, line, "AllFixFontSize", size);
+        });
+    }
+
+    @Unique
+    private void allfix$writeLineSetting(CompoundTag tag, int line, String key, int value) {
+        CompoundTag display = tag.getCompound("Display" + line);
+        display.putInt(key, value);
+        tag.put("Display" + line, display);
     }
 
     @Inject(method = "read", at = @At("TAIL"), require = 0)
@@ -96,13 +105,37 @@ public abstract class FlapDisplayBlockEntityMixin implements AllFixFlapDisplayAc
                              CallbackInfo ci) {
         allfix$rgb().clear();
         allfix$fontSizes().clear();
-        for (int line = 0; line < ySize * 2; line++) {
-            if (tag.contains("AllFixRGB" + line)) {
-                allfix$rgb().put(line, tag.getInt("AllFixRGB" + line) & 0xFFFFFF);
+        for (String key : tag.getAllKeys()) {
+            if (key.startsWith("AllFixRGB")) {
+                int line = allfix$parseLine(key.substring("AllFixRGB".length()));
+                if (line >= 0) {
+                    allfix$rgb().put(line, tag.getInt(key) & 0xFFFFFF);
+                }
+            } else if (key.startsWith("AllFixFontSize")) {
+                int line = allfix$parseLine(key.substring("AllFixFontSize".length()));
+                if (line >= 0) {
+                    allfix$fontSizes().put(line, Math.max(6, Math.min(64, tag.getInt(key))));
+                }
             }
-            if (tag.contains("AllFixFontSize" + line)) {
-                allfix$fontSizes().put(line, Math.max(6, Math.min(64, tag.getInt("AllFixFontSize" + line))));
+        }
+        for (int line = 0; line < MAX_LINES; line++) {
+            CompoundTag display = tag.getCompound("Display" + line);
+            if (display.contains("AllFixRGB")) {
+                allfix$rgb().put(line, display.getInt("AllFixRGB") & 0xFFFFFF);
             }
+            if (display.contains("AllFixFontSize")) {
+                allfix$fontSizes().put(line, Math.max(6, Math.min(64, display.getInt("AllFixFontSize"))));
+            }
+        }
+    }
+
+    @Unique
+    private int allfix$parseLine(String value) {
+        try {
+            int line = Integer.parseInt(value);
+            return line >= 0 && line < MAX_LINES ? line : -1;
+        } catch (NumberFormatException ignored) {
+            return -1;
         }
     }
 

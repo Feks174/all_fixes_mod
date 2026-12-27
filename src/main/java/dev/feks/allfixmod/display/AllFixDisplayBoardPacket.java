@@ -95,7 +95,10 @@ public final class AllFixDisplayBoardPacket implements CustomPacketPayload {
             return;
         }
         FlapDisplayBlockEntity controller = display.getController();
-        if (controller == null || packet.line < 0 || packet.line >= controller.ySize * 2) {
+        if (controller == null || packet.line < 0 || packet.line >= AllFixFlapDisplayAccess.MAX_LINES) {
+            return;
+        }
+        if (packet.textSet && packet.line >= controller.getLines().size()) {
             return;
         }
         if (controller instanceof AllFixFlapDisplayAccess access) {

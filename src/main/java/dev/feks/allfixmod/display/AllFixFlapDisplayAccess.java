@@ -1,6 +1,8 @@
 package dev.feks.allfixmod.display;
 
 public interface AllFixFlapDisplayAccess {
+    int MAX_LINES = 64;
+
     int allfix$getRgb(int line);
 
     int allfix$getFontSize(int line);
