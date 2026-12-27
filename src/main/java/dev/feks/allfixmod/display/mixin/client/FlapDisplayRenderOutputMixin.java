@@ -70,13 +70,21 @@ public abstract class FlapDisplayRenderOutputMixin {
     @Inject(method = "<init>", at = @At("RETURN"), require = 0)
     private void allfix$init(MultiBufferSource bufferSource, int color, Matrix4f pose, int light, int lineIndex,
                              boolean paused, Level level, boolean glowing, CallbackInfo ci) {
+        AllFixRenderContext.setLine(lineIndex);
         allfix$fontScale = AllFixRenderContext.fontScale(lineIndex);
+    }
+
+    @Inject(method = "nextSection", at = @At("HEAD"), require = 0)
+    private void allfix$nextSection(FlapDisplaySection section, CallbackInfo ci) {
+        AllFixRenderContext.setSection(section);
     }
 
     @Inject(method = "accept", at = @At("HEAD"), cancellable = true, require = 0)
     private void allfix$accept(int charIndex, Style style, int glyph, CallbackInfoReturnable<Boolean> cir) {
+        allfix$fontScale = AllFixRenderContext.currentScale(lineIndex);
         if (section instanceof AllFixFlapDisplaySectionAccess
-                && (allfix$fontScale != 1.0f || AllFixRenderContext.customColor(lineIndex))) {
+                && (allfix$fontScale != 1.0f || AllFixRenderContext.customColor(lineIndex)
+                || AllFixRenderContext.isOverflow())) {
             cir.setReturnValue(allfix$acceptScaled(charIndex, style, glyph));
         }
     }
@@ -120,7 +128,8 @@ public abstract class FlapDisplayRenderOutputMixin {
         float red = r * dim;
         float green = g * dim;
         float blue = b * dim;
-        if (textColor != null && !AllFixRenderContext.customColor(lineIndex)) {
+        if (textColor != null && (!AllFixRenderContext.customColor(lineIndex)
+                || AllFixRenderContext.isOverflow())) {
             int color = textColor.getValue();
             red = (color >> 16 & 255) / 255.0f;
             green = (color >> 8 & 255) / 255.0f;

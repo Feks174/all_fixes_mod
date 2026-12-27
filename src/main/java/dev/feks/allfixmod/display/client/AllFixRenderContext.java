@@ -1,20 +1,49 @@
 package dev.feks.allfixmod.display.client;
 
 import com.simibubi.create.content.trains.display.FlapDisplayBlockEntity;
+import com.simibubi.create.content.trains.display.FlapDisplaySection;
 import dev.feks.allfixmod.display.AllFixFlapDisplayAccess;
+import dev.feks.allfixmod.display.AllFixFlapDisplaySectionAccess;
+import net.minecraft.client.Minecraft;
 
 public final class AllFixRenderContext {
+    private static final String OVERFLOW_TEXT = "слишком крупно!";
     private static final ThreadLocal<FlapDisplayBlockEntity> CURRENT = new ThreadLocal<>();
+    private static final ThreadLocal<Integer> LINE = new ThreadLocal<>();
+    private static final ThreadLocal<FlapDisplaySection> SECTION = new ThreadLocal<>();
+    private static final ThreadLocal<Boolean> OVERFLOW = new ThreadLocal<>();
+    private static final ThreadLocal<Float> SCALE_OVERRIDE = new ThreadLocal<>();
 
     private AllFixRenderContext() {
     }
 
     public static void set(FlapDisplayBlockEntity blockEntity) {
         CURRENT.set(blockEntity);
+        LINE.remove();
+        SECTION.remove();
+        OVERFLOW.remove();
+        SCALE_OVERRIDE.remove();
+    }
+
+    public static void setLine(int line) {
+        LINE.set(line);
+        SECTION.remove();
+        OVERFLOW.remove();
+        SCALE_OVERRIDE.remove();
+    }
+
+    public static void setSection(FlapDisplaySection section) {
+        SECTION.set(section);
+        OVERFLOW.remove();
+        SCALE_OVERRIDE.remove();
     }
 
     public static void clear() {
         CURRENT.remove();
+        LINE.remove();
+        SECTION.remove();
+        OVERFLOW.remove();
+        SCALE_OVERRIDE.remove();
     }
 
     public static float fontScale(int line) {
@@ -25,8 +54,52 @@ public final class AllFixRenderContext {
         return 1.0f;
     }
 
+    public static float currentScale(int line) {
+        Float scale = SCALE_OVERRIDE.get();
+        return scale == null ? fontScale(line) : scale;
+    }
+
     public static boolean customColor(int line) {
         FlapDisplayBlockEntity blockEntity = CURRENT.get();
         return blockEntity instanceof AllFixFlapDisplayAccess access && access.allfix$getRgb(line) >= 0;
+    }
+
+    public static String fitText(String text) {
+        FlapDisplayBlockEntity blockEntity = CURRENT.get();
+        FlapDisplaySection section = SECTION.get();
+        Integer line = LINE.get();
+        if (blockEntity == null || section == null || line == null) {
+            OVERFLOW.set(false);
+            SCALE_OVERRIDE.remove();
+            return text;
+        }
+
+        float scale = fontScale(line);
+        float available = Math.max(1.0f, section.getSize());
+        float textWidth = textWidth(section, text) * scale;
+        boolean overflow = textWidth > available;
+        OVERFLOW.set(overflow);
+        if (!overflow) {
+            SCALE_OVERRIDE.remove();
+            return text;
+        }
+
+        float warningWidth = Math.max(1.0f, textWidth(section, OVERFLOW_TEXT));
+        float warningScale = Math.min(scale, available / warningWidth);
+        SCALE_OVERRIDE.set(Math.max(0.01f, warningScale));
+        return OVERFLOW_TEXT;
+    }
+
+    public static boolean isOverflow() {
+        return Boolean.TRUE.equals(OVERFLOW.get());
+    }
+
+    private static float textWidth(FlapDisplaySection section, String text) {
+        if (section.renderCharsIndividually() && section instanceof AllFixFlapDisplaySectionAccess access) {
+            float width = access.allfix$wideFlaps() ? FlapDisplaySection.WIDE_MONOSPACE
+                    : FlapDisplaySection.MONOSPACE;
+            return width * text.length();
+        }
+        return Minecraft.getInstance().font.width(text);
     }
 }

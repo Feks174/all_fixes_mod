@@ -68,10 +68,10 @@ description="Compatibility fixes: Bits 'n' Tracks physics registry crash guard, 
 
 [[mods]]
 modId="allfixmod"
-version="1.0.3"
+version="1.0.4"
 displayName="All Fix Mod"
 authors="Feks174"
-description="Makes projectiles in their physicalized state deal the same damage as shells fired from a cannon: fuzed shell blocks on Sable physics objects (loaded cannons of tanks/ships, shells on a contraption) no longer detonate against heavy or composite armor that a cannon-fired shell cannot penetrate. Penetration rules against armor for flying shells are handled by cbccontraptiondamage. Adds per-line RGB colors and font sizes to Create display boards."
+description="Makes projectiles in their physicalized state deal the same damage as shells fired from a cannon: fuzed shell blocks on Sable physics objects (loaded cannons of tanks/ships, shells on a contraption) no longer detonate against heavy or composite armor that a cannon-fired shell cannot penetrate. Penetration rules against armor for flying shells are handled by cbccontraptiondamage. Adds per-line RGB colors and font sizes to Create display boards, with an overflow warning for oversized text."
 
 [[mixins]]
     config="bits_n_tracks.mixins.json"
