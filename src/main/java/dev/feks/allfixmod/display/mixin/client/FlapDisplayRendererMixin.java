@@ -1,0 +1,26 @@
+package dev.feks.allfixmod.display.mixin.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.simibubi.create.content.trains.display.FlapDisplayBlockEntity;
+import com.simibubi.create.content.trains.display.FlapDisplayRenderer;
+import dev.feks.allfixmod.display.client.AllFixRenderContext;
+import net.minecraft.client.renderer.MultiBufferSource;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(value = FlapDisplayRenderer.class, remap = false)
+public abstract class FlapDisplayRendererMixin {
+    @Inject(method = "renderSafe", at = @At("HEAD"), require = 0)
+    private void allfix$startRender(FlapDisplayBlockEntity blockEntity, float partialTicks, PoseStack poseStack,
+                                    MultiBufferSource bufferSource, int light, int overlay, CallbackInfo ci) {
+        AllFixRenderContext.set(blockEntity);
+    }
+
+    @Inject(method = "renderSafe", at = @At("RETURN"), require = 0)
+    private void allfix$endRender(FlapDisplayBlockEntity blockEntity, float partialTicks, PoseStack poseStack,
+                                  MultiBufferSource bufferSource, int light, int overlay, CallbackInfo ci) {
+        AllFixRenderContext.clear();
+    }
+}

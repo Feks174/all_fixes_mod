@@ -1,0 +1,10 @@
+{
+  "message.allfixmod.composite_armor": "Хорошо защищает от фугасов",
+  "allfix.display.open": "RGB / Font",
+  "allfix.display.title": "Механическое табло: цвет и шрифт",
+  "allfix.display.line": "Строка %s/%s",
+  "allfix.display.font_size": "Размер шрифта: %s",
+  "allfix.display.rgb": "RGB #%s",
+  "allfix.display.save": "Сохранить",
+  "allfix.display.cancel": "Отмена"
+}

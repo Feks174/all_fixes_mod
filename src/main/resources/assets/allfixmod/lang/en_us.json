@@ -1,0 +1,10 @@
+{
+  "message.allfixmod.composite_armor": "Well protected against HE shells",
+  "allfix.display.open": "RGB / Font",
+  "allfix.display.title": "Display board: color and font",
+  "allfix.display.line": "Line %s/%s",
+  "allfix.display.font_size": "Font size: %s",
+  "allfix.display.rgb": "RGB #%s",
+  "allfix.display.save": "Save",
+  "allfix.display.cancel": "Cancel"
+}

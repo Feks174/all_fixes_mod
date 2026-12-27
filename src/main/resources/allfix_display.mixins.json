@@ -1,0 +1,21 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.feks.allfixmod.display.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "FlapDisplayBlockEntityMixin",
+    "FlapDisplaySectionMixin",
+    "DisplayLinkConfigurationPacketMixin"
+  ],
+  "client": [
+    "client.ScreenMixin",
+    "client.AbstractSimiScreenMixin",
+    "client.DisplayLinkScreenMixin",
+    "client.FlapDisplayRendererMixin",
+    "client.FlapDisplayRenderOutputMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
