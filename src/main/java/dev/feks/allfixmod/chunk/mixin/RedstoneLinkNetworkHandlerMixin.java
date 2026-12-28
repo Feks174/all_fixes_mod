@@ -18,8 +18,10 @@ public abstract class RedstoneLinkNetworkHandlerMixin {
             cir.setReturnValue(true);
             return;
         }
-        AllFixDiagnostics.logOnce("redstone-range", "RedstoneLinkNetworkHandler range check: {} -> {} (range {} blocks)",
-                from.getLocation(), to.getLocation(), AllFixWirelessConfig.redstoneLinkRange());
-        cir.setReturnValue(AllFixWirelessConfig.isWithinRange(from.getLocation(), to.getLocation()));
+        boolean withinRange = AllFixWirelessConfig.isWithinRange(from.getLocation(), to.getLocation());
+        AllFixDiagnostics.logOnce(withinRange ? "redstone-range-accepted" : "redstone-range-rejected",
+                "RedstoneLinkNetworkHandler range check: {} -> {} (range {} blocks, accepted={})",
+                from.getLocation(), to.getLocation(), AllFixWirelessConfig.redstoneLinkRange(), withinRange);
+        cir.setReturnValue(withinRange);
     }
 }

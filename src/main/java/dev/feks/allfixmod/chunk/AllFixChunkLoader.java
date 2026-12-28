@@ -69,7 +69,9 @@ public final class AllFixChunkLoader {
             if (entry == null) {
                 entry = new ChunkEntry(level, chunkPos);
                 chunks.put(key, entry);
-                CONTROLLER.forceChunk(level, entry.owner, chunkPos.x, chunkPos.z, true, true);
+                boolean forced = CONTROLLER.forceChunk(level, entry.owner, chunkPos.x, chunkPos.z, true, true);
+                AllFixDiagnostics.logOnce("ticket-acquire", "Wireless chunk ticket request: level={}, chunk={}, result={}",
+                        level.dimension().location(), chunkPos.toLong(), forced);
             }
             if (acquired.add(entry)) {
                 entry.blocks.add(blockEntity);
