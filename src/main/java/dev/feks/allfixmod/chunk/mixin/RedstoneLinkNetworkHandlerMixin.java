@@ -2,6 +2,7 @@ package dev.feks.allfixmod.chunk.mixin;
 
 import com.simibubi.create.content.redstone.link.IRedstoneLinkable;
 import com.simibubi.create.content.redstone.link.RedstoneLinkNetworkHandler;
+import dev.feks.allfixmod.chunk.AllFixDiagnostics;
 import dev.feks.allfixmod.chunk.AllFixWirelessConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,7 +18,8 @@ public abstract class RedstoneLinkNetworkHandlerMixin {
             cir.setReturnValue(true);
             return;
         }
-        cir.setReturnValue(from.getLocation().closerThan(to.getLocation(),
-                AllFixWirelessConfig.redstoneLinkRange()));
+        AllFixDiagnostics.logOnce("redstone-range", "RedstoneLinkNetworkHandler range check: {} -> {} (range {} blocks)",
+                from.getLocation(), to.getLocation(), AllFixWirelessConfig.redstoneLinkRange());
+        cir.setReturnValue(AllFixWirelessConfig.isWithinRange(from.getLocation(), to.getLocation()));
     }
 }

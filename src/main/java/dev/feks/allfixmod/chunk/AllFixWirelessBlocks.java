@@ -13,17 +13,40 @@ import com.simibubi.create.content.redstone.link.RedstoneLinkBlockEntity;
 import com.simibubi.create.content.redstone.link.controller.LecternControllerBlockEntity;
 import com.simibubi.create.content.trains.observer.TrackObserverBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.common.extensions.IBlockEntityExtension;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public final class AllFixWirelessBlocks {
+    private static final String CHUNK_LOADER_NBT_KEY = "AllFixChunkLoader";
+
     private AllFixWirelessBlocks() {
+    }
+
+    public static boolean isTransmitter(RedstoneLinkBlockEntity link) {
+        return !link.getBlockState().getValue(RedstoneLinkBlock.RECEIVER);
+    }
+
+    public static boolean isChunkLoaderEnabled(RedstoneLinkBlockEntity link) {
+        CompoundTag data = ((IBlockEntityExtension) link).getPersistentData();
+        return !data.contains(CHUNK_LOADER_NBT_KEY, Tag.TAG_BYTE) || data.getBoolean(CHUNK_LOADER_NBT_KEY);
+    }
+
+    public static void setChunkLoaderEnabled(RedstoneLinkBlockEntity link, boolean enabled) {
+        ((IBlockEntityExtension) link).getPersistentData().putBoolean(CHUNK_LOADER_NBT_KEY, enabled);
+        link.setChanged();
     }
 
     public static List<BlockPos> getPositions(BlockEntity blockEntity) {
         if (!isWireless(blockEntity)) {
+            return List.of();
+        }
+        if (blockEntity instanceof RedstoneLinkBlockEntity link
+                && isTransmitter(link) && !isChunkLoaderEnabled(link)) {
             return List.of();
         }
 

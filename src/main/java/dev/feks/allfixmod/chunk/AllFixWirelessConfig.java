@@ -1,23 +1,38 @@
 package dev.feks.allfixmod.chunk;
 
+import net.minecraft.core.BlockPos;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class AllFixWirelessConfig {
-    public static final int DEFAULT_REDSTONE_LINK_RANGE = 500;
+    public static final int DEFAULT_REDSTONE_LINK_RANGE = 32 * 16;
+    private static final int LEGACY_DEFAULT_REDSTONE_LINK_RANGE = 500;
 
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
     public static final ModConfigSpec.ConfigValue<Integer> REDSTONE_LINK_RANGE;
+    private static final ModConfigSpec.ConfigValue<Boolean> LEGACY_DEFAULT_RANGE_MIGRATED;
     public static final ModConfigSpec SPEC;
 
     static {
         BUILDER.push("wireless");
         REDSTONE_LINK_RANGE = BUILDER.defineInRange(
                 "redstoneLinkRange", DEFAULT_REDSTONE_LINK_RANGE, 1, 1_000_000, Integer.class);
+        LEGACY_DEFAULT_RANGE_MIGRATED = BUILDER.define("legacyDefaultRangeMigrated", false);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }
 
     private AllFixWirelessConfig() {
+    }
+
+    public static void migrateLegacyDefaultRange() {
+        if (!SPEC.isLoaded() || LEGACY_DEFAULT_RANGE_MIGRATED.getRaw()) {
+            return;
+        }
+        if (REDSTONE_LINK_RANGE.getRaw() == LEGACY_DEFAULT_REDSTONE_LINK_RANGE) {
+            REDSTONE_LINK_RANGE.set(DEFAULT_REDSTONE_LINK_RANGE);
+        }
+        LEGACY_DEFAULT_RANGE_MIGRATED.set(true);
+        SPEC.save();
     }
 
     public static int redstoneLinkRange() {
@@ -26,5 +41,10 @@ public final class AllFixWirelessConfig {
         } catch (IllegalStateException ignored) {
             return DEFAULT_REDSTONE_LINK_RANGE;
         }
+    }
+
+    public static boolean isWithinRange(BlockPos from, BlockPos to) {
+        double range = redstoneLinkRange();
+        return from.distSqr(to) <= range * range;
     }
 }

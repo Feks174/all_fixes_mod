@@ -5,7 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "SmartBlockEntityMixin",
-    "RedstoneLinkNetworkHandlerMixin"
+    "RedstoneLinkNetworkHandlerMixin",
+    "RedstoneLinkBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 0
