@@ -1,0 +1,415 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="GPL-3.0-only / MIT License / MIT"
+
+# Unified jar built by bntfix CI (build_unified.py).
+# Contains Bits 'n' Tracks CE, Create: Tracks+, BnT-fix and the Feks174 fix mods as separate mods.
+
+[[mods]]
+modId="bits_n_tracks"
+version="3.1.0"
+displayName="Create: Bits 'n' Tracks Community Edition"
+authors="qwxon"
+credits="Community Edition by Atmerek, Alesrr and the GitHub & Discord Contributors (Cubester, CloverKeep, ShioUmiusi). Translations by Hanahaki (Russian) and Shift5times (Simplified Chinese)"
+logoFile="icon.png"
+description='''Create addon adding flanged cogwheels driven by Sable physics, for building working tank tracks. Community continuation of Bits 'n' Tracks by qwxon.'''
+
+[[mods]]
+modId = "tracks"
+version = "1.0.6b7"
+displayName = "Create Tracks+"
+logoFile = "tracks_icon.png"
+credits = "Uses Trackwork art assets as placeholders. Special Thanks to original Create:Tracks author."
+authors = "ChiyahaRe"
+description = '''Fork of Addon for Create: Simulated Offroad that adds adjustable suspension keys and Sable-powered track blocks. More Create: Trackwork like features added.'''
+
+[[mods]]
+modId="copycatscrashfix"
+version="1.0.1"
+displayName="Copycats+ Crash Fix"
+description='''Fixes IllegalStateException ("Unexpected value: ...") in CopycatBoardBlock when deploying or rotating Create schematics and contraptions. Companion fix for Copycats+ 3.0.11 on NeoForge 1.21.1.'''
+
+[[mods]]
+modId="cbccompactmountfix"
+version="1.0.0"
+displayName="CBC Compact Mount Crash Fix"
+description='''Fixes AbstractMethodError (ControlPitchContraption$Block.markForReassembly) in CBC: Compact Mount 1.2.2 when Create Simulated disassembles a mounted cannon (swivel bearing tick). Companion fix for CBC 5.11.7 + Compact Mount 1.2.2 on NeoForge 1.21.1.'''
+
+[[mods]]
+modId = "trackstweaks"
+version = "1.2.1"
+displayName = "Create: Tracks+ Tweaks"
+authors = "Feks174"
+description = '''
+Visual tweaks for Create: Tracks+: bridges gaps between track belt pieces on
+shifted segments, and adds a Roadwheel Height Regulator item that changes the
+visual diameter of Offroad roadwheels (physics untouched).
+'''
+
+[[mods]]
+modId="vestcrafts"
+version="1.3.6"
+displayName="Vestalihy Crafts"
+authors="Feks174"
+description="Survival crafting recipes for all Vestalihy scopes and equipment, translations, mineable tags and loot tables."
+
+[[mods]]
+modId="cbccontraptiondamage"
+version="1.18.1"
+displayName="CBC Contraption Damage"
+description='''Create Big Cannons damage and armor tweaks for Sable physical builds: forced CBC config (ALL_DAMAGE, no recoil), carrier velocity inheritance, wreck disassembly. 1.16.0: AP shell detonates with radius-1 blast on heavy armor contact; solid shot cannot penetrate heavy armor; AP shell penetrates 1 composite armor block, AP shot 2 blocks; TNT and TNT minecarts breach all SAB armor except composite on physical builds; nickel armor treated as heavy; composite armor crafting; Russian names for SAB armor blocks.'''
+
+[[mods]]
+modId="bntfix"
+version="1.0.27"
+displayName="BnT-fix"
+authors="Feks174"
+description="Compatibility fixes: Bits 'n' Tracks physics registry crash guard, Extendo Grip durability bar crash fix and Explosion Overhaul + Sable crater fixes. Works with Bits 'n' Tracks Community Edition 3.1.0 and Create: Tracks+ (whose track wheels, suspension tracks and track mounts are blocked: red icon, no recipes)."
+
+[[mods]]
+modId="allfixmod"
+version="1.0.21"
+displayName="All Fix Mod"
+authors="Feks174"
+description="Makes projectiles in their physicalized state deal the same damage as shells fired from a cannon: fuzed shell blocks on Sable physics objects (loaded cannons of tanks/ships, shells on a contraption) no longer detonate against heavy or composite armor that a cannon-fired shell cannot penetrate. Penetration rules against armor for flying shells are handled by cbccontraptiondamage. Adds per-line RGB colors, font sizes, text editing and linked-source access to Create display boards, increased Display Link range, and an overflow warning near the player's hotbar."
+
+[[mixins]]
+    config="bits_n_tracks.mixins.json"
+
+[[mixins]]
+    config="tracks.mixins.json"
+
+[[mixins]]
+    config="copycatscrashfix.mixins.json"
+
+[[mixins]]
+    config="cbccompactmountfix.mixins.json"
+
+[[mixins]]
+    config="trackstweaks.mixins.json"
+
+[[mixins]]
+    config="vestcrafts.mixins.json"
+
+[[mixins]]
+    config="cbccontraptiondamage.mixins.json"
+
+[[mixins]]
+    config="bntfix.mixins.json"
+
+[[mixins]]
+    config="allfixmod.mixins.json"
+
+[[mixins]]
+    config="allfix_display.mixins.json"
+
+[[dependencies.bits_n_tracks]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.228,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.bits_n_tracks]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.bits_n_tracks]]
+    modId="create"
+    type="required"
+    versionRange="[6.0.0,7.0.0)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.bits_n_tracks]]
+    modId="sable"
+    type="required"
+    versionRange="[1.0.0,2.1.0)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.bits_n_tracks]]
+    modId="bits_n_bobs"
+    type="required"
+    versionRange="[2.3.5,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.bits_n_tracks]]
+    modId="aeronautics_bundled"
+    type="required"
+    versionRange="[1.3.1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.bits_n_tracks]]
+    modId="drivebysable"
+    type="optional"
+    versionRange="[2.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.tracks]]
+modId = "neoforge"
+type = "required"
+versionRange = "21.1.230"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.tracks]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.tracks]]
+modId = "create"
+type = "required"
+versionRange = "[6.0.9,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.tracks]]
+modId = "sable"
+type = "required"
+versionRange = "[1.0.3,)"
+ordering = "AFTER"
+side = "BOTH"
+# Aeronautics/Offroad/Simulated are only ever distributed JarJar'd inside Create Aeronautics' "bundled"
+# artifact (mod id "aeronautics_bundled"), so that's the one mod id we actually require users to have -
+# it transitively brings in aeronautics/offroad/simulated at matching versions on its own.
+
+[[dependencies.tracks]]
+modId = "aeronautics_bundled"
+type = "required"
+versionRange = "[1.2.1,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.copycatscrashfix]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.copycatscrashfix]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1,1.22)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.copycatscrashfix]]
+    modId="copycats"
+    type="required"
+    versionRange="[3.0.11,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.cbccompactmountfix]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.cbccompactmountfix]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1,1.22)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.cbccompactmountfix]]
+    modId="create"
+    type="required"
+    versionRange="[6.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.cbccompactmountfix]]
+    modId="createbigcannons"
+    type="required"
+    versionRange="[5.11,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.cbccompactmountfix]]
+    modId="cbc_compact_mount"
+    type="required"
+    versionRange="[1.2.2,1.2.3)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.trackstweaks]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.trackstweaks]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.trackstweaks]]
+modId = "create"
+type = "required"
+versionRange = "[6.0.9,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.trackstweaks]]
+modId = "tracks"
+type = "required"
+versionRange = "[1.0.5,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.trackstweaks]]
+modId = "offroad"
+type = "required"
+versionRange = "[1.3.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.vestcrafts]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.vestcrafts]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.vestcrafts]]
+    modId="vestalihy"
+    type="required"
+    versionRange="[2.0.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.cbccontraptiondamage]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.cbccontraptiondamage]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1,1.22)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.cbccontraptiondamage]]
+    modId="createbigcannons"
+    type="required"
+    versionRange="[5.11,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.cbccontraptiondamage]]
+    modId="sable"
+    type="required"
+    versionRange="[2.0.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.bntfix]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.bntfix]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.bntfix]]
+    modId="create"
+    type="required"
+    versionRange="[6.0.0,7.0.0)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.bntfix]]
+    modId="bits_n_tracks"
+    type="required"
+    versionRange="[1.0.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.bntfix]]
+    modId="explosionoverhaul"
+    type="optional"
+    versionRange="[0.2.3.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.bntfix]]
+    modId="sable"
+    type="optional"
+    versionRange="[2.0.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.bntfix]]
+    modId="tracks"
+    type="optional"
+    versionRange="[1.0.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.allfixmod]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.allfixmod]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.allfixmod]]
+    modId="createbigcannons"
+    type="required"
+    versionRange="[5.11.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.allfixmod]]
+    modId="sable"
+    type="required"
+    versionRange="[2.0.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.allfixmod]]
+    modId="create"
+    type="optional"
+    versionRange="[6.0.0,7.0.0)"
+    ordering="AFTER"
+    side="BOTH"
