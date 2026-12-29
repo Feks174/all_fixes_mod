@@ -3,6 +3,7 @@ package dev.feks.allfixmod.display.client;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkBlockEntity;
 import dev.feks.allfixmod.AllFixCreateConfig;
 import dev.feks.allfixmod.display.AllFixDisplayLinkAccess;
+import dev.feks.allfixmod.display.AllFixDisplayLinkTargetPickPacket;
 import dev.feks.allfixmod.display.AllFixDisplayLinkTargetsPacket;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.client.gui.GuiGraphics;
@@ -18,7 +19,7 @@ import java.util.List;
 public class AllFixDisplayLinkTargetsScreen extends Screen {
     private static final int PANEL_WIDTH = 280;
     private static final int ROW_HEIGHT = 18;
-    private static final int PAGE_SIZE = 4;
+    private static final int PAGE_SIZE = 3;
 
     private final Screen parent;
     private final DisplayLinkBlockEntity link;
@@ -73,6 +74,8 @@ public class AllFixDisplayLinkTargetsScreen extends Screen {
             addRenderableWidget(Button.builder(Component.literal("x"), button -> removeRow(index))
                     .bounds(left + 242, top + 34 + row * ROW_HEIGHT, 24, 16).build());
         }
+        addRenderableWidget(Button.builder(Component.translatable("allfix.display.targets_pick"),
+                button -> pickTargets()).bounds(left + 60, top + panelHeight() - 48, 210, 18).build());
         int bottom = top + panelHeight() - 24;
         addRenderableWidget(Button.builder(Component.translatable("allfix.display.targets_add"),
                 button -> addRow()).bounds(left + 10, bottom, 70, 20).build());
@@ -104,11 +107,11 @@ public class AllFixDisplayLinkTargetsScreen extends Screen {
         }
         if (rows.size() > PAGE_SIZE) {
             int lastPage = (rows.size() - 1) / PAGE_SIZE + 1;
-            graphics.drawString(font, (page + 1) + "/" + lastPage, panelLeft() + 84,
-                    panelTop() + panelHeight() - 48, 0xA0A0A0);
+            graphics.drawString(font, (page + 1) + "/" + lastPage, panelLeft() + 10,
+                    panelTop() + panelHeight() - 43, 0xA0A0A0);
         }
         if (!error.isEmpty()) {
-            centered(graphics, Component.literal(error), width / 2, panelTop() + panelHeight() - 38, 0xFF5555);
+            centered(graphics, Component.literal(error), width / 2, panelTop() + panelHeight() - 68, 0xFF5555);
         }
     }
 
@@ -164,25 +167,45 @@ public class AllFixDisplayLinkTargetsScreen extends Screen {
         }
     }
 
+    private void pickTargets() {
+        List<BlockPos> targets = readTargets();
+        if (targets == null) {
+            return;
+        }
+        CatnipServices.NETWORK.sendToServer(new AllFixDisplayLinkTargetsPacket(link.getBlockPos(), targets));
+        AllFixDisplayLinkTargetPickClientHandler.start(link);
+        if (minecraft != null) {
+            minecraft.setScreen(null);
+        }
+    }
+
+    private List<BlockPos> readTargets() {
+        readRows();
+        List<BlockPos> targets = new ArrayList<>();
+        for (String row : rows) {
+            if (row == null || row.isBlank()) {
+                continue;
+            }
+            BlockPos target = parseTarget(row);
+            if (target == null || !AllFixDisplayLinkTargetPickPacket.isValidTarget(link.getBlockPos(), target, targets,
+                    AllFixCreateConfig.displayLinkRange())) {
+                error = Component.translatable("allfix.display.targets_invalid").getString();
+                return null;
+            }
+            targets.add(target);
+            if (targets.size() > AllFixDisplayLinkAccess.MAX_TARGETS) {
+                error = Component.translatable("allfix.display.targets_too_many").getString();
+                return null;
+            }
+        }
+        return targets;
+    }
+
     private void close(boolean save) {
         if (save) {
-            readRows();
-            List<BlockPos> targets = new ArrayList<>();
-            for (String row : rows) {
-                if (row == null || row.isBlank()) {
-                    continue;
-                }
-                BlockPos target = parseTarget(row);
-                if (target == null || target.equals(link.getBlockPos()) || targets.contains(target)
-                        || !link.getBlockPos().closerThan(target, AllFixCreateConfig.displayLinkRange())) {
-                    error = Component.translatable("allfix.display.targets_invalid").getString();
-                    return;
-                }
-                targets.add(target);
-                if (targets.size() > AllFixDisplayLinkAccess.MAX_TARGETS) {
-                    error = Component.translatable("allfix.display.targets_too_many").getString();
-                    return;
-                }
+            List<BlockPos> targets = readTargets();
+            if (targets == null) {
+                return;
             }
             CatnipServices.NETWORK.sendToServer(new AllFixDisplayLinkTargetsPacket(link.getBlockPos(), targets));
         }
@@ -201,7 +224,7 @@ public class AllFixDisplayLinkTargetsScreen extends Screen {
 
     private int panelHeight() {
         int visible = Math.min(PAGE_SIZE, Math.max(1, rows.size() - page * PAGE_SIZE));
-        return 86 + visible * ROW_HEIGHT;
+        return 106 + visible * ROW_HEIGHT;
     }
 
     private void centered(GuiGraphics graphics, Component text, int centerX, int y, int color) {

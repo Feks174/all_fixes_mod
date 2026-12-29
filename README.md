@@ -1,5 +1,10 @@
 # All Fix Mod
 
+## Version 1.0.20
+
+- The Display Link **Targets** GUI can now start an RMB target-picking mode. Successive right-clicks on valid display targets add them to the transmitter; **Shift+RMB** finishes picking.
+- Picking sessions are validated on the server for transmitter access, target interaction, dimension, range, duplicates, and the 10-target limit. Coordinate entry and clicked targets share the same validation logic.
+
 ## Version 1.0.19
 
 - Display Link distance now has a **256-block minimum**, while larger values in Create's `logistics.displayLinkRange` are preserved and used for placement and target validation.

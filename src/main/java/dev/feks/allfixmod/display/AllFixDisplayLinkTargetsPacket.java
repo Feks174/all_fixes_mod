@@ -72,8 +72,8 @@ public final class AllFixDisplayLinkTargetsPacket implements CustomPacketPayload
 
         List<BlockPos> targets = new ArrayList<>(packet.targets.size());
         for (BlockPos target : packet.targets) {
-            if (target.equals(link.getBlockPos()) || !link.getBlockPos().closerThan(target,
-                    AllFixCreateConfig.displayLinkRange()) || targets.contains(target)) {
+            if (!AllFixDisplayLinkTargetPickPacket.isValidTarget(link.getBlockPos(), target, targets,
+                    AllFixCreateConfig.displayLinkRange())) {
                 return;
             }
             targets.add(target);
