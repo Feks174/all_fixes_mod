@@ -1,5 +1,10 @@
 # All Fix Mod
 
+## Version 1.0.17
+
+- Display-only recovery build: RGB palette, per-line colors, font-size controls and NBT synchronization are restored.
+- Create wireless chunk loading and redstone-link range changes remain rolled back.
+
 ## Version 1.0.12
 
 - Restored Create's uniform glyph geometry so digits keep their original proportions at every font size.
