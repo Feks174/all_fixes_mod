@@ -1,21 +1,10 @@
 # All Fix Mod
 
-## Version 1.0.20
+## Version 1.0.21
 
-- The Display Link **Targets** GUI can now start an RMB target-picking mode. Successive right-clicks on valid display targets add them to the transmitter; **Shift+RMB** finishes picking.
-- Picking sessions are validated on the server for transmitter access, target interaction, dimension, range, duplicates, and the 10-target limit. Coordinate entry and clicked targets share the same validation logic.
-
-## Version 1.0.19
-
-- Display Link distance now has a **256-block minimum**, while larger values in Create's `logistics.displayLinkRange` are preserved and used for placement and target validation.
-- The overflow warning no longer restarts every five seconds while the same overflow remains; it fades once and only starts again after a new overflow event.
-
-## Version 1.0.18
-
-- The **«слишком крупно!»** warning now remains fully visible for 5 seconds and then fades out smoothly over 0.5 seconds.
-- Overflow warnings no longer trigger at the default font size when a Display Link is placed without a board connection, and warnings are cleared when a display board is removed.
-- Create's `logistics.displayLinkRange` is raised to at least **256 blocks** on config load and reload; larger values are preserved. Redstone-link settings and the wireless chunk-loader rollback are unchanged.
-- Display Link transmitters can now store up to **10 absolute target positions** in the **Targets** GUI. The first target remains Create's primary target; additional targets receive the same source data, with self-targets, duplicates, and out-of-range targets rejected.
+- Display Link distance now has a **256-block minimum**, while larger values in Create's `logistics.displayLinkRange` are preserved.
+- Removed the experimental multi-target, RMB-picking, and Targets GUI changes; Create's normal single-target Display Link behavior is restored.
+- Display board RGB/font controls and the overflow warning timing fix are retained.
 
 ## Version 1.0.17
 
@@ -64,7 +53,7 @@ Open the Display Link screen with a display board as the target and use the **RG
 
 ## Artifact
 
-- `all-fix-mod-1.0.12.zip` contains `all-fix-mod-1.0.12.jar`.
+- `all-fix-mod-1.0.21.zip` contains `all-fix-mod-1.0.21.jar`.
 - Sources and overridden resources are in `src/main`.
 
 Target: Minecraft 1.21.1, NeoForge 21.1.265 and later, Create 6.0.10-265 and compatible 6.0.x releases. New mixin injectors use `require = 0` so an incompatible target disables only the new feature instead of crashing the game.

@@ -8,14 +8,12 @@
     "FlapDisplayBlockMixin",
     "FlapDisplaySectionMixin",
     "DisplayLinkConfigurationPacketMixin",
-    "DisplayLinkBlockEntityMixin",
     "DisplayLinkBlockItemMixin"
   ],
   "client": [
     "client.ScreenMixin",
     "client.AbstractSimiScreenMixin",
     "client.DisplayLinkScreenMixin",
-    "client.DisplayLinkBlockClientMixin",
     "client.FlapDisplayBlockClientMixin",
     "client.FlapDisplayRendererMixin",
     "client.FlapDisplayRenderOutputMixin",

@@ -14,19 +14,5 @@
   "allfix.display.page": "Page %s/%s",
   "allfix.display.back": "Back",
   "allfix.display.save": "Save",
-  "allfix.display.cancel": "Cancel",
-  "allfix.display.targets": "Targets",
-  "allfix.display.targets_title": "Display Link targets",
-  "allfix.display.targets_hint": "Enter absolute X Y Z coordinates (up to 10)",
-  "allfix.display.targets_row": "Target %s",
-  "allfix.display.targets_add": "Add target",
-  "allfix.display.targets_invalid": "Invalid, duplicate, self, or out-of-range target",
-  "allfix.display.targets_too_many": "Maximum 10 targets",
-  "allfix.display.targets_pick": "Pick targets by RMB",
-  "allfix.display.pick_started": "RMB on display targets to add; Shift+RMB to finish",
-  "allfix.display.pick_added": "Target %s %s %s added (%s/10)",
-  "allfix.display.pick_invalid": "Invalid target or picking session",
-  "allfix.display.pick_exists": "Target is already added",
-  "allfix.display.pick_too_many": "Maximum 10 targets",
-  "allfix.display.pick_stopped": "Target picking finished"
+  "allfix.display.cancel": "Cancel"
 }

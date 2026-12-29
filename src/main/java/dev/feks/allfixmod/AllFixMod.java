@@ -1,8 +1,6 @@
 package dev.feks.allfixmod;
 
 import dev.feks.allfixmod.display.AllFixDisplayBoardPacket;
-import dev.feks.allfixmod.display.AllFixDisplayLinkTargetPickPacket;
-import dev.feks.allfixmod.display.AllFixDisplayLinkTargetsPacket;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
@@ -27,13 +25,5 @@ public final class AllFixMod {
                 AllFixDisplayBoardPacket.TYPE,
                 AllFixDisplayBoardPacket.STREAM_CODEC,
                 AllFixDisplayBoardPacket::handle);
-        event.registrar(MODID).playToServer(
-                AllFixDisplayLinkTargetsPacket.TYPE,
-                AllFixDisplayLinkTargetsPacket.STREAM_CODEC,
-                AllFixDisplayLinkTargetsPacket::handle);
-        event.registrar(MODID).playToServer(
-                AllFixDisplayLinkTargetPickPacket.TYPE,
-                AllFixDisplayLinkTargetPickPacket.STREAM_CODEC,
-                AllFixDisplayLinkTargetPickPacket::handle);
     }
 }
