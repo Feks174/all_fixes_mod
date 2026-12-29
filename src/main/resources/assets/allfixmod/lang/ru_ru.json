@@ -14,5 +14,12 @@
   "allfix.display.page": "Страница %s/%s",
   "allfix.display.back": "Назад",
   "allfix.display.save": "Сохранить",
-  "allfix.display.cancel": "Отмена"
+  "allfix.display.cancel": "Отмена",
+  "allfix.display.targets": "Цели",
+  "allfix.display.targets_title": "Цели информационного передатчика",
+  "allfix.display.targets_hint": "Введите абсолютные X Y Z (не более 10)",
+  "allfix.display.targets_row": "Цель %s",
+  "allfix.display.targets_add": "Добавить цель",
+  "allfix.display.targets_invalid": "Некорректная, дублирующаяся или слишком удалённая цель",
+  "allfix.display.targets_too_many": "Максимум 10 целей"
 }

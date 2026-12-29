@@ -16,13 +16,15 @@ public abstract class GuiMixin {
     @Inject(method = "render(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V",
             at = @At("TAIL"), require = 0)
     private void allfix$renderOverflowWarning(GuiGraphics graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-        if (!AllFixRenderContext.hasOverflowWarning()) {
+        float alpha = AllFixRenderContext.overflowWarningAlpha();
+        if (alpha <= 0.0f) {
             return;
         }
         Minecraft minecraft = Minecraft.getInstance();
         Component message = Component.literal(AllFixRenderContext.OVERFLOW_TEXT);
         int x = graphics.guiWidth() / 2 - minecraft.font.width(message.getString()) / 2;
         int y = graphics.guiHeight() - 59;
-        graphics.drawString(minecraft.font, message, x, y, 0xFF0000, true);
+        int color = (Math.round(alpha * 255) << 24) | 0x00FF0000;
+        graphics.drawString(minecraft.font, message, x, y, color, true);
     }
 }

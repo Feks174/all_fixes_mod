@@ -14,5 +14,12 @@
   "allfix.display.page": "Page %s/%s",
   "allfix.display.back": "Back",
   "allfix.display.save": "Save",
-  "allfix.display.cancel": "Cancel"
+  "allfix.display.cancel": "Cancel",
+  "allfix.display.targets": "Targets",
+  "allfix.display.targets_title": "Display Link targets",
+  "allfix.display.targets_hint": "Enter absolute X Y Z coordinates (up to 10)",
+  "allfix.display.targets_row": "Target %s",
+  "allfix.display.targets_add": "Add target",
+  "allfix.display.targets_invalid": "Invalid, duplicate, self, or out-of-range target",
+  "allfix.display.targets_too_many": "Maximum 10 targets"
 }

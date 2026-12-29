@@ -12,12 +12,14 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public final class AllFixRenderContext {
     public static final String OVERFLOW_TEXT = "слишком крупно!";
-    private static final long WARNING_LIFETIME_MS = 1000;
-    private static final Map<BlockPos, Long> OVERFLOW_POSITIONS = new ConcurrentHashMap<>();
+    private static final long WARNING_HOLD_MS = 5000;
+    private static final long WARNING_FADE_MS = 500;
+    private static final Map<BlockPos, WarningState> WARNINGS = new ConcurrentHashMap<>();
     private static final ThreadLocal<FlapDisplayBlockEntity> CURRENT = new ThreadLocal<>();
     private static final ThreadLocal<Integer> LINE = new ThreadLocal<>();
     private static final ThreadLocal<FlapDisplaySection> SECTION = new ThreadLocal<>();
     private static final ThreadLocal<Boolean> OVERFLOW = new ThreadLocal<>();
+    private static final ThreadLocal<Boolean> RENDER_OVERFLOW = new ThreadLocal<>();
 
     private AllFixRenderContext() {
     }
@@ -27,7 +29,7 @@ public final class AllFixRenderContext {
         LINE.remove();
         SECTION.remove();
         OVERFLOW.remove();
-        OVERFLOW_POSITIONS.remove(blockEntity.getBlockPos());
+        RENDER_OVERFLOW.set(false);
     }
 
     public static void setLine(int line) {
@@ -42,10 +44,15 @@ public final class AllFixRenderContext {
     }
 
     public static void clear() {
+        FlapDisplayBlockEntity blockEntity = CURRENT.get();
+        if (blockEntity != null) {
+            finishRender(blockEntity.getBlockPos(), Boolean.TRUE.equals(RENDER_OVERFLOW.get()));
+        }
         CURRENT.remove();
         LINE.remove();
         SECTION.remove();
         OVERFLOW.remove();
+        RENDER_OVERFLOW.remove();
     }
 
     public static float fontScale(int line) {
@@ -69,18 +76,19 @@ public final class AllFixRenderContext {
         FlapDisplayBlockEntity blockEntity = CURRENT.get();
         FlapDisplaySection section = SECTION.get();
         Integer line = LINE.get();
-        if (blockEntity == null || section == null || line == null) {
+        if (blockEntity == null || section == null || line == null || text == null) {
             OVERFLOW.set(false);
-            return text;
+            return text == null ? "" : text;
         }
 
         float scale = fontScale(line);
         float available = Math.max(1.0f, section.getSize());
-        float textWidth = textWidth(section, text.trim(), scale);
-        boolean overflow = textWidth > available + 0.01f;
+        String trimmed = text.trim();
+        float textWidth = textWidth(section, trimmed, scale);
+        boolean overflow = scale > 1.0f && textWidth > available + 0.01f;
         OVERFLOW.set(overflow);
         if (overflow) {
-            OVERFLOW_POSITIONS.put(blockEntity.getBlockPos(), System.currentTimeMillis());
+            RENDER_OVERFLOW.set(true);
             return "";
         }
         return text;
@@ -90,10 +98,50 @@ public final class AllFixRenderContext {
         return Boolean.TRUE.equals(OVERFLOW.get());
     }
 
-    public static boolean hasOverflowWarning() {
+    public static void clearWarning(BlockPos pos) {
+        if (pos != null) {
+            WARNINGS.remove(pos);
+        }
+    }
+
+    public static float overflowWarningAlpha() {
         long now = System.currentTimeMillis();
-        OVERFLOW_POSITIONS.entrySet().removeIf(entry -> now - entry.getValue() > WARNING_LIFETIME_MS);
-        return !OVERFLOW_POSITIONS.isEmpty();
+        float result = 0.0f;
+        for (Map.Entry<BlockPos, WarningState> entry : WARNINGS.entrySet()) {
+            WarningState state = entry.getValue();
+            long fadeStart = state.fadeStartedAt;
+            if (fadeStart < 0 && now - state.startedAt >= WARNING_HOLD_MS) {
+                fadeStart = state.startedAt + WARNING_HOLD_MS;
+            }
+            if (fadeStart < 0) {
+                result = 1.0f;
+                continue;
+            }
+            float alpha = 1.0f - (now - fadeStart) / (float) WARNING_FADE_MS;
+            if (alpha <= 0.0f) {
+                WARNINGS.remove(entry.getKey(), state);
+                continue;
+            }
+            result = Math.max(result, alpha);
+        }
+        return result;
+    }
+
+    private static void finishRender(BlockPos pos, boolean overflow) {
+        long now = System.currentTimeMillis();
+        WARNINGS.compute(pos, (key, state) -> {
+            if (overflow) {
+                if (state == null || !state.overflowing) {
+                    return new WarningState(now, -1, true);
+                }
+                return state;
+            }
+            if (state == null || !state.overflowing) {
+                return state;
+            }
+            long fadeStart = state.fadeStartedAt >= 0 ? state.fadeStartedAt : now;
+            return new WarningState(state.startedAt, fadeStart, false);
+        });
     }
 
     private static float textWidth(FlapDisplaySection section, String text, float scale) {
@@ -103,5 +151,17 @@ public final class AllFixRenderContext {
             return cellWidth * text.length() * scale;
         }
         return Minecraft.getInstance().font.width(text) * scale;
+    }
+
+    private static final class WarningState {
+        private final long startedAt;
+        private final long fadeStartedAt;
+        private final boolean overflowing;
+
+        private WarningState(long startedAt, long fadeStartedAt, boolean overflowing) {
+            this.startedAt = startedAt;
+            this.fadeStartedAt = fadeStartedAt;
+            this.overflowing = overflowing;
+        }
     }
 }

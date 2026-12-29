@@ -1,5 +1,12 @@
 # All Fix Mod
 
+## Version 1.0.18
+
+- The **«слишком крупно!»** warning now remains fully visible for 5 seconds and then fades out smoothly over 0.5 seconds.
+- Overflow warnings no longer trigger at the default font size when a Display Link is placed without a board connection, and warnings are cleared when a display board is removed.
+- Create's `logistics.displayLinkRange` is set to **256 blocks** on config load and reload. Redstone-link settings and the wireless chunk-loader rollback are unchanged.
+- Display Link transmitters can now store up to **10 absolute target positions** in the **Targets** GUI. The first target remains Create's primary target; additional targets receive the same source data, with self-targets, duplicates, and out-of-range targets rejected.
+
 ## Version 1.0.17
 
 - Display-only recovery build: RGB palette, per-line colors, font-size controls and NBT synchronization are restored.
