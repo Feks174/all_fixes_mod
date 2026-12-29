@@ -174,7 +174,7 @@ public class AllFixDisplayLinkTargetsScreen extends Screen {
                 }
                 BlockPos target = parseTarget(row);
                 if (target == null || target.equals(link.getBlockPos()) || targets.contains(target)
-                        || !link.getBlockPos().closerThan(target, AllFixCreateConfig.DISPLAY_LINK_RANGE)) {
+                        || !link.getBlockPos().closerThan(target, AllFixCreateConfig.displayLinkRange())) {
                     error = Component.translatable("allfix.display.targets_invalid").getString();
                     return;
                 }

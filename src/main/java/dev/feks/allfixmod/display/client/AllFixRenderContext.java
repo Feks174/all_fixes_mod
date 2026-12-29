@@ -119,7 +119,9 @@ public final class AllFixRenderContext {
             }
             float alpha = 1.0f - (now - fadeStart) / (float) WARNING_FADE_MS;
             if (alpha <= 0.0f) {
-                WARNINGS.remove(entry.getKey(), state);
+                if (!state.overflowing) {
+                    WARNINGS.remove(entry.getKey(), state);
+                }
                 continue;
             }
             result = Math.max(result, alpha);
@@ -139,7 +141,11 @@ public final class AllFixRenderContext {
             if (state == null || !state.overflowing) {
                 return state;
             }
-            long fadeStart = state.fadeStartedAt >= 0 ? state.fadeStartedAt : now;
+            long holdEnd = state.startedAt + WARNING_HOLD_MS;
+            if (state.fadeStartedAt < 0 && now >= holdEnd + WARNING_FADE_MS) {
+                return null;
+            }
+            long fadeStart = state.fadeStartedAt >= 0 ? state.fadeStartedAt : Math.min(now, holdEnd);
             return new WarningState(state.startedAt, fadeStart, false);
         });
     }

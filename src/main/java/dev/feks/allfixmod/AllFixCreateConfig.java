@@ -11,6 +11,18 @@ public final class AllFixCreateConfig {
     private AllFixCreateConfig() {
     }
 
+    public static int displayLinkRange() {
+        CServer server = AllConfigs.server();
+        if (server == null) {
+            return DISPLAY_LINK_RANGE;
+        }
+        try {
+            return Math.max(DISPLAY_LINK_RANGE, server.logistics.displayLinkRange.get());
+        } catch (RuntimeException | AssertionError ignored) {
+            return DISPLAY_LINK_RANGE;
+        }
+    }
+
     public static void onLoading(ModConfigEvent.Loading event) {
         apply(event.getConfig());
     }
@@ -27,6 +39,12 @@ public final class AllFixCreateConfig {
         if (server == null || config.getSpec() != server.specification) {
             return;
         }
-        server.logistics.displayLinkRange.set(DISPLAY_LINK_RANGE);
+        try {
+            if (server.logistics.displayLinkRange.get() < DISPLAY_LINK_RANGE) {
+                server.logistics.displayLinkRange.set(DISPLAY_LINK_RANGE);
+            }
+        } catch (RuntimeException | AssertionError ignored) {
+            return;
+        }
     }
 }

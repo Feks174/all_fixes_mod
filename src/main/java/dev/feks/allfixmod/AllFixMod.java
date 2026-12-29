@@ -2,6 +2,7 @@ package dev.feks.allfixmod;
 
 import dev.feks.allfixmod.display.AllFixDisplayBoardPacket;
 import dev.feks.allfixmod.display.AllFixDisplayLinkTargetsPacket;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
@@ -13,8 +14,8 @@ public final class AllFixMod {
 
     public AllFixMod(IEventBus modEventBus) {
         modEventBus.addListener(this::registerPayloads);
-        modEventBus.addListener(AllFixCreateConfig::onLoading);
-        modEventBus.addListener(AllFixCreateConfig::onReloading);
+        modEventBus.addListener(EventPriority.LOWEST, AllFixCreateConfig::onLoading);
+        modEventBus.addListener(EventPriority.LOWEST, AllFixCreateConfig::onReloading);
     }
 
     private void registerPayloads(RegisterPayloadHandlersEvent event) {
