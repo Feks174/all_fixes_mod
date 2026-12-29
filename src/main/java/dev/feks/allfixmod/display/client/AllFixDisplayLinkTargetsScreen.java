@@ -17,12 +17,15 @@ import java.util.List;
 
 public class AllFixDisplayLinkTargetsScreen extends Screen {
     private static final int PANEL_WIDTH = 280;
-    private static final int ROW_HEIGHT = 20;
+    private static final int ROW_HEIGHT = 18;
+    private static final int PAGE_SIZE = 4;
 
     private final Screen parent;
     private final DisplayLinkBlockEntity link;
     private final List<String> rows = new ArrayList<>();
     private final List<EditBox> editBoxes = new ArrayList<>();
+    private final List<Integer> visibleIndices = new ArrayList<>();
+    private int page;
     private String error = "";
 
     public AllFixDisplayLinkTargetsScreen(Screen parent, DisplayLinkBlockEntity link) {
@@ -45,26 +48,44 @@ public class AllFixDisplayLinkTargetsScreen extends Screen {
     protected void init() {
         super.init();
         editBoxes.clear();
+        visibleIndices.clear();
+        int lastPage = Math.max(0, (rows.size() - 1) / PAGE_SIZE);
+        page = Math.max(0, Math.min(page, lastPage));
+        int start = page * PAGE_SIZE;
+        int end = Math.min(rows.size(), start + PAGE_SIZE);
         int left = panelLeft();
         int top = panelTop();
-        for (int i = 0; i < rows.size(); i++) {
+        for (int i = start; i < end; i++) {
             final int index = i;
-            EditBox editBox = new EditBox(font, left + 28, top + 36 + i * ROW_HEIGHT, 210, 16,
+            int row = i - start;
+            EditBox editBox = new EditBox(font, left + 28, top + 36 + row * ROW_HEIGHT, 210, 14,
                     Component.translatable("allfix.display.targets_row", i + 1));
             editBox.setMaxLength(64);
             editBox.setValue(rows.get(i));
-            editBox.setResponder(value -> rows.set(index, value));
+            editBox.setResponder(value -> {
+                if (index < rows.size()) {
+                    rows.set(index, value);
+                }
+            });
             addRenderableWidget(editBox);
             editBoxes.add(editBox);
+            visibleIndices.add(index);
             addRenderableWidget(Button.builder(Component.literal("x"), button -> removeRow(index))
-                    .bounds(left + 242, top + 34 + i * ROW_HEIGHT, 24, 18).build());
+                    .bounds(left + 242, top + 34 + row * ROW_HEIGHT, 24, 16).build());
         }
+        int bottom = top + panelHeight() - 24;
         addRenderableWidget(Button.builder(Component.translatable("allfix.display.targets_add"),
-                button -> addRow()).bounds(left + 10, top + panelHeight() - 24, 70, 20).build());
+                button -> addRow()).bounds(left + 10, bottom, 70, 20).build());
+        if (rows.size() > PAGE_SIZE) {
+            addRenderableWidget(Button.builder(Component.literal("<"), button -> changePage(-1))
+                    .bounds(left + 84, bottom, 18, 20).build());
+            addRenderableWidget(Button.builder(Component.literal(">"), button -> changePage(1))
+                    .bounds(left + 105, bottom, 18, 20).build());
+        }
         addRenderableWidget(Button.builder(Component.translatable("allfix.display.save"),
-                button -> close(true)).bounds(left + 90, top + panelHeight() - 24, 85, 20).build());
+                button -> close(true)).bounds(left + 130, bottom, 70, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("allfix.display.cancel"),
-                button -> close(false)).bounds(left + 185, top + panelHeight() - 24, 85, 20).build());
+                button -> close(false)).bounds(left + 205, bottom, 65, 20).build());
     }
 
     @Override
@@ -76,9 +97,15 @@ public class AllFixDisplayLinkTargetsScreen extends Screen {
         centered(graphics, getTitle(), width / 2, panelTop() + 7, 0xFFFFFF);
         centered(graphics, Component.translatable("allfix.display.targets_hint"), width / 2,
                 panelTop() + 21, 0xA0A0A0);
-        for (int i = 0; i < rows.size(); i++) {
-            graphics.drawString(font, Component.translatable("allfix.display.targets_row", i + 1),
+        for (int i = 0; i < visibleIndices.size(); i++) {
+            int rowIndex = visibleIndices.get(i);
+            graphics.drawString(font, Component.translatable("allfix.display.targets_row", rowIndex + 1),
                     panelLeft() + 5, panelTop() + 40 + i * ROW_HEIGHT, 0xD3D3D3);
+        }
+        if (rows.size() > PAGE_SIZE) {
+            int lastPage = (rows.size() - 1) / PAGE_SIZE + 1;
+            graphics.drawString(font, (page + 1) + "/" + lastPage, panelLeft() + 84,
+                    panelTop() + panelHeight() - 48, 0xA0A0A0);
         }
         if (!error.isEmpty()) {
             centered(graphics, Component.literal(error), width / 2, panelTop() + panelHeight() - 38, 0xFF5555);
@@ -97,6 +124,7 @@ public class AllFixDisplayLinkTargetsScreen extends Screen {
             return;
         }
         rows.add("");
+        page = (rows.size() - 1) / PAGE_SIZE;
         error = "";
         rebuild();
     }
@@ -109,6 +137,15 @@ public class AllFixDisplayLinkTargetsScreen extends Screen {
         if (rows.isEmpty()) {
             rows.add("");
         }
+        page = Math.min(page, Math.max(0, (rows.size() - 1) / PAGE_SIZE));
+        error = "";
+        rebuild();
+    }
+
+    private void changePage(int direction) {
+        readRows();
+        int lastPage = Math.max(0, (rows.size() - 1) / PAGE_SIZE);
+        page = Math.max(0, Math.min(lastPage, page + direction));
         error = "";
         rebuild();
     }
@@ -119,8 +156,11 @@ public class AllFixDisplayLinkTargetsScreen extends Screen {
     }
 
     private void readRows() {
-        for (int i = 0; i < editBoxes.size() && i < rows.size(); i++) {
-            rows.set(i, editBoxes.get(i).getValue());
+        for (int i = 0; i < editBoxes.size() && i < visibleIndices.size(); i++) {
+            int rowIndex = visibleIndices.get(i);
+            if (rowIndex < rows.size()) {
+                rows.set(rowIndex, editBoxes.get(i).getValue());
+            }
         }
     }
 
@@ -160,7 +200,8 @@ public class AllFixDisplayLinkTargetsScreen extends Screen {
     }
 
     private int panelHeight() {
-        return 86 + Math.max(1, rows.size()) * ROW_HEIGHT;
+        int visible = Math.min(PAGE_SIZE, Math.max(1, rows.size() - page * PAGE_SIZE));
+        return 86 + visible * ROW_HEIGHT;
     }
 
     private void centered(GuiGraphics graphics, Component text, int centerX, int y, int color) {
